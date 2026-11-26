@@ -1,0 +1,46 @@
+# Developer Resources
+
+## Source Code
+
+The source files are stored using Subversion (see [http://subversion.tigris.org/](http://subversion.tigris.org/) and [http://svnbook.red-bean.com/](http://svnbook.red-bean.com/))
+
+`svn checkout http://svn.apache.org/repos/asf/manifoldcf/trunk mcf-trunk`
+
+A read-only Git hub is also available for those who use Git. The URL for Git is:
+
+`git://git.apache.org/manifoldcf.git`
+
+## Debugging Connections
+
+Sooner or later, you will encounter a repository that should be supported, but doesn't seem to want to connect properly to ManifoldCF. When that happens, you will need all the help you can get. Start [here](https://cwiki.apache.org/confluence/display/CONNECTORS/Debugging+Connections), and if you find a new hint, technique, or trick, don't forget to add it to the page!
+
+## Changes List
+
+Current changes list (as of the most recent nightly build) is available [here](http://svn.apache.org/repos/asf/manifoldcf/trunk/CHANGES.txt).
+
+## Reporting a Bug, Problem, or Feature Request
+
+If you think you've found a problem, or you just have a good idea for an improvement, you can create a JIRA ticket [here](https://issues.apache.org/jira/browse/CONNECTORS/). You may need to create yourself an account.
+
+Please make every effort to search through the current issues list before creating a new ticket. Your problem might already have been logged!
+
+## Making a Contribution
+
+ManifoldCF is always looking for contributions. See the [Wiki](http://cwiki.apache.org/confluence/display/CONNECTORS/HowToContribute) for details on contributing.
+
+We're also looking for logo ideas. Here are the [guidelines](http://cwiki.apache.org/confluence/display/CONNECTORS/Logo+Criteria).
+
+## Connector Authoring Guides
+
+- [Writing Repository Connectors](Writing-Repository-Connectors)
+- [Writing Output Connectors](Writing-Output-Connectors)
+- [Writing Authority Connectors](Writing-Authority-Connectors)
+- [Writing Mapping Connectors](Writing-Mapping-Connectors)
+- [Writing Transformation Connectors](Writing-Transformation-Connectors)
+
+## Modern Trunk Build & Test Tooling (`2.32-SNAPSHOT`)
+
+- **JDK Baseline:** Java 25 LTS (`--enable-preview` for preview features where enabled).
+- **Build Tools:** Apache Ant 1.10+ (`ant clean build`, `ant build-spring-boot-app`) and Apache Maven 3.8+ (`mvn clean install`).
+- **Browser E2E Testing:** Selenium `4.54.0` (ChromeDriver + Selenium Manager) via `ModernAdminUiBrowserEndToEndTest` — see [Spring Boot & Modern Admin Console](Spring-Boot-and-Modern-Admin-Console#browser-end-to-end-testing-selenium-4540).
+- **Javadocs:** See [Release Documentation & Javadocs](Release-Documentation).
