@@ -40,6 +40,7 @@
 
 ### Developer Guides
 
+- [ManifoldCF SDK](ManifoldCF-SDK)
 - [Developer Resources](Developer-Resources)
 - [Writing Repository Connectors](Writing-Repository-Connectors)
 - [Writing Output Connectors](Writing-Output-Connectors)

@@ -32,6 +32,7 @@ We're also looking for logo ideas. Here are the [guidelines](http://cwiki.apache
 
 ## Connector Authoring Guides
 
+- [Apache ManifoldCF SDK](ManifoldCF-SDK) — Maven & Docker SDK for developing, packaging, and debugging custom connectors
 - [Writing Repository Connectors](Writing-Repository-Connectors)
 - [Writing Output Connectors](Writing-Output-Connectors)
 - [Writing Authority Connectors](Writing-Authority-Connectors)
