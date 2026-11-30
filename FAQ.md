@@ -21,3 +21,7 @@ No. All existing deployments (`dist/example`, multi-process ZooKeeper/file setup
 ### Where can I explore the REST API v2 interactively?
 
 When running the Spring Boot executable WAR, authenticate and open `/mcf-api-service/swagger-ui` (or download the OpenAPI 3 specification from `/api/v2/openapi` / `/api/v2/openapi.yaml`). See [REST API v2 & GitOps](REST-API-v2-and-GitOps).
+
+### Which Docker image should I use?
+
+Both variants are published under `apache/manifoldcf`. `apache/manifoldcf:<version>` (and `:latest`) is the **classic** Jetty distribution and remains the default for existing users and multi-process examples. Starting with `2.32`, `apache/manifoldcf:<version>-spring-boot` (and `:spring-boot`) is a smaller image running the Spring Boot WAR with the Modern Admin Console, REST API v2, and a built-in `HEALTHCHECK`. See [Docker Images](Docker-Images#choosing-a-variant).

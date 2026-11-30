@@ -41,6 +41,8 @@ We're also looking for logo ideas. Here are the [guidelines](http://cwiki.apache
 ## Modern Trunk Build & Test Tooling (`2.32-SNAPSHOT`)
 
 - **JDK Baseline:** Java 25 LTS (`--enable-preview` for preview features where enabled).
-- **Build Tools:** Apache Ant 1.10+ (`ant clean build`, `ant build-spring-boot-app`) and Apache Maven 3.8+ (`mvn clean install`).
+- **Build Tools:** Apache Ant 1.10+ (`ant clean build`, `ant build-spring-boot-app`, `ant test-spring-boot-app`) and Apache Maven 3.8+ (`mvn clean install`).
 - **Browser E2E Testing:** Selenium `4.54.0` (ChromeDriver + Selenium Manager) via `ModernAdminUiBrowserEndToEndTest` — see [Spring Boot & Modern Admin Console](Spring-Boot-and-Modern-Admin-Console#browser-end-to-end-testing-selenium-4540).
+- **Continuous Integration (`.github/workflows/ci.yml`):** On pull requests to `trunk` and tag pushes — `ant make-core-deps make-deps build test`, `ant test-spring-boot-app`, `docker build` of both `Dockerfile` and `Dockerfile.spring-boot`, and a live Spring Boot container smoke test.
+- **Docker Images:** Classic (`apache/manifoldcf:<ver>`) and Spring Boot (`apache/manifoldcf:<ver>-spring-boot`) variants — keep `Dockerfile` ↔ `src/main/docker/JDK-25/Dockerfile` and `Dockerfile.spring-boot` ↔ `src/main/docker/spring-boot/Dockerfile` in sync. See [Docker Images](Docker-Images).
 - **Javadocs:** See [Release Documentation & Javadocs](Release-Documentation).

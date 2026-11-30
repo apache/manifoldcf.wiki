@@ -52,7 +52,7 @@ flowchart LR
 | Area | Wiki Pages |
 |---|---|
 | **Architecture & Security** | [Concepts & Architecture](Concepts-and-Architecture) · [Document Security Model](Document-Security-Model) · [Security Policy](Security-Policy) · [FAQ](FAQ) |
-| **Build, Deploy & Operate** | [How to Build and Deploy](How-to-Build-and-Deploy) · [Spring Boot & Modern Admin Console](Spring-Boot-and-Modern-Admin-Console) · [Performance Tuning](Performance-Tuning) |
+| **Build, Deploy & Operate** | [How to Build and Deploy](How-to-Build-and-Deploy) · [Spring Boot & Modern Admin Console](Spring-Boot-and-Modern-Admin-Console) · [Docker Images](Docker-Images) · [Performance Tuning](Performance-Tuning) |
 | **End-User & Connectors** | [End-User Guide](End-User-Guide) · [Included Connectors](Included-Connectors) · [Repository Connectors](Repository-Connectors) · [Output Connectors](Output-Connectors) · [Transformation Connectors](Transformation-Connectors) · [Authority Connectors](Authority-Connectors) · [User Mapping Connectors](User-Mapping-Connectors) · [Notification Connectors](Notification-Connectors) |
 | **APIs & Automation** | [REST API v2 & GitOps](REST-API-v2-and-GitOps) · [Programmatic Operation (REST API v1)](Programmatic-Operation-REST-API-v1) · [Scripting Language](Scripting-Language) |
 | **Developer Guides** | [Developer Resources](Developer-Resources) · [Writing Repository Connectors](Writing-Repository-Connectors) · [Writing Output Connectors](Writing-Output-Connectors) · [Writing Authority Connectors](Writing-Authority-Connectors) · [Writing Mapping Connectors](Writing-Mapping-Connectors) · [Writing Transformation Connectors](Writing-Transformation-Connectors) |
@@ -64,12 +64,23 @@ flowchart LR
 
 ### Option 1 — Docker
 
+Classic Jetty image (`latest`):
+
 ```bash
 docker pull apache/manifoldcf:2.31
 docker run -d -p 8345:8345 --name manifoldcf apache/manifoldcf:2.31
 ```
 
 Open `http://localhost:8345/mcf-crawler-ui` (default credentials: `admin` / `admin` — change immediately before any non-local deployment; see [Security Policy](Security-Policy)).
+
+Spring Boot image (`2.32+`, Modern Admin Console + REST API v2 + Actuator health checks):
+
+```bash
+docker pull apache/manifoldcf:2.32-spring-boot
+docker run -d -p 8345:8345 --name manifoldcf-spring-boot apache/manifoldcf:2.32-spring-boot
+```
+
+Open `http://localhost:8345/ui/`. See [Docker Images](Docker-Images) for tags, configuration, and how to choose a variant.
 
 ### Option 2 — Spring Boot 4.2 Executable WAR (`trunk` / `2.32-SNAPSHOT`)
 
@@ -102,6 +113,7 @@ java --enable-preview -jar start.jar
 | **Embedded Web Stack** | Jetty 12.1 | Jetty 12.1 + Spring Boot 4.2 executable WAR (Tomcat 11) |
 | **Admin UI** | Classic JSP Crawler-UI (`/mcf-crawler-ui`) | Modern Admin Console (`/ui/`) + Classic Crawler-UI (`/mcf-crawler-ui`) |
 | **REST APIs** | REST API v1 (`/mcf-api-service/json/*`) + Authority Service (`/UserACLs`) | REST API v2 (`/api/v2/*`, OpenAPI 3, Swagger UI, GitOps YAML/JSON) + v1 + Authority Service |
+| **Docker Images** | `apache/manifoldcf:2.31` / `:latest` (classic Jetty) | `apache/manifoldcf:<ver>` (classic Jetty) + `apache/manifoldcf:<ver>-spring-boot` (Spring Boot WAR, `HEALTHCHECK`) |
 | **Extension SDK** | [Apache ManifoldCF SDK 1.0.2](https://github.com/apache/manifoldcf-sdk/releases) | [Apache ManifoldCF SDK](https://github.com/apache/manifoldcf-sdk) |
 
 ### Third-Party Connector Dependencies
@@ -112,7 +124,7 @@ Some connectors interface with proprietary or externally licensed repositories. 
 
 ## Recent Release Summary
 
-- **`2.32-SNAPSHOT` (`trunk`):** Spring Boot 4.2 executable WAR, Modern Admin Console (`/ui/`), REST API v2 (`/api/v2/*`) with OpenAPI 3 / Swagger UI & Configuration-as-Code GitOps, dynamic connector UI bridge, and Selenium `4.54.0` browser E2E suite.
+- **`2.32-SNAPSHOT` (`trunk`):** Spring Boot 4.2 executable WAR, Modern Admin Console (`/ui/`), REST API v2 (`/api/v2/*`) with OpenAPI 3 / Swagger UI & Configuration-as-Code GitOps, dynamic connector UI bridge, Selenium `4.54.0` browser E2E suite, and a second official Docker image variant (`apache/manifoldcf:<ver>-spring-boot`) validated in CI — see [Docker Images](Docker-Images).
 - **`2.31` (2026-07-30):** Core Modernization ([CONNECTORS-1784](https://issues.apache.org/jira/browse/CONNECTORS-1784)) — Java 25 LTS, Project Loom Virtual Threads, embedded Jetty 12.1, ~88K lines of unmaintained legacy connectors removed, Log4j/SLF4J startup cleanup, and automated Docker integration test suite.
 - **`2.30` (2026-04-11):** Java 25 upgrade ([CONNECTORS-1779](https://issues.apache.org/jira/browse/CONNECTORS-1779)), `RepriorizationTracker` NPE fix ([CONNECTORS-1720](https://issues.apache.org/jira/browse/CONNECTORS-1720)), duplicate pipeline connector UI fix ([CONNECTORS-1773](https://issues.apache.org/jira/browse/CONNECTORS-1773)), MariaDB/MySQL rollback fix ([CONNECTORS-1781](https://issues.apache.org/jira/browse/CONNECTORS-1781)), and Maven/Ant dependency alignment ([CONNECTORS-1718](https://issues.apache.org/jira/browse/CONNECTORS-1718)).
 - **`2.28` (2025-01-15):** Solr 9 Ingester connector ([CONNECTORS-1752](https://issues.apache.org/jira/browse/CONNECTORS-1752)), Google Drive API upgrade ([CONNECTORS-1758](https://issues.apache.org/jira/browse/CONNECTORS-1758)), JSON Generic Authority connector ([CONNECTORS-1759](https://issues.apache.org/jira/browse/CONNECTORS-1759)), Active Directory Groups management ([CONNECTORS-1761](https://issues.apache.org/jira/browse/CONNECTORS-1761)), PostgreSQL JDBC driver upgrade ([CONNECTORS-1763](https://issues.apache.org/jira/browse/CONNECTORS-1763)).

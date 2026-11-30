@@ -762,9 +762,21 @@ Binary:
 
 ## Docker Images
 
-Official Apache ManifoldCF container images are published on Docker Hub:
+Official Apache ManifoldCF container images are published on Docker Hub under [`apache/manifoldcf`](https://hub.docker.com/r/apache/manifoldcf) as multi-arch images (`linux/amd64`, `linux/arm64/v8`). Starting with `2.32`, two variants are available:
+
+| Variant | Tags | Description |
+|---|---|---|
+| **Classic (default)** | `apache/manifoldcf:<version>`, `apache/manifoldcf:latest` | Embedded Jetty 12.1 distribution with the classic WARs and multi-process examples |
+| **Spring Boot** *(2.32+)* | `apache/manifoldcf:<version>-spring-boot`, `apache/manifoldcf:spring-boot` | Slim Spring Boot 4.2 executable WAR with the Modern Admin Console, REST API v2, and Actuator `HEALTHCHECK` |
 
 ```bash
+# Classic Jetty image
 docker pull apache/manifoldcf:2.31
 docker run -d -p 8345:8345 --name manifoldcf apache/manifoldcf:2.31
+
+# Spring Boot image (2.32+)
+docker pull apache/manifoldcf:2.32-spring-boot
+docker run -d -p 8345:8345 --name manifoldcf-spring-boot apache/manifoldcf:2.32-spring-boot
 ```
+
+See [Docker Images](Docker-Images) for configuration, local builds, and the CI/CD publishing workflows.

@@ -44,8 +44,22 @@ ant build-spring-boot-app
 ### Build with Apache Maven
 
 ```bash
-mvn -pl framework/spring-boot-app -am package -DskipTests
+mvn -pl framework/spring-boot-app -am install -DskipTests
 ```
+
+> `ant build-spring-boot-app` runs the same `install` command so upstream snapshot modules are available in the local Maven repository for a subsequent `ant test-spring-boot-app` (`mvn -pl framework/spring-boot-app test`).
+
+The resulting WAR (~81 MB) bundles the **HSQLDB** and **PostgreSQL** JDBC drivers and applies the classic Crawler-UI as a WAR overlay (the nested `mcf-crawler-ui-*.war` is excluded from `WEB-INF/lib/`).
+
+### Run with Docker
+
+A dedicated Spring Boot image variant is published alongside the classic Jetty image:
+
+```bash
+docker run -d -p 8345:8345 --name manifoldcf-spring-boot apache/manifoldcf:2.32-spring-boot
+```
+
+The image is built from [`Dockerfile.spring-boot`](https://github.com/apache/manifoldcf/blob/trunk/Dockerfile.spring-boot), runs `dist/example-spring-boot/start.sh` as the non-root `manifoldcf` user, honors `MCF_PORT` / `SERVER_PORT` / `MCF_JAVA_OPTS`, and declares a `HEALTHCHECK` on `/actuator/health`. See [Docker Images](Docker-Images) for full details.
 
 ### Launch Locally (`dist/example-spring-boot`)
 
@@ -89,7 +103,7 @@ start.bat
 
 ```properties
 spring.threads.virtual.enabled=true
-server.port=8345
+server.port=${MCF_PORT:8345}
 
 # Session cookie hardening (aligned with crawler-ui / combined-service web.xml)
 server.servlet.session.timeout=30m
@@ -181,10 +195,15 @@ mvn -pl framework/spring-boot-app test \
 
 Optional credentials overrides: `-Dmcf.ui.username=admin -Dmcf.ui.password=admin`.
 
+### Continuous Integration
+
+`.github/workflows/ci.yml` runs `ant test-spring-boot-app` on every pull request to `trunk` (live-server and browser E2E suites are skipped because `mcf.ui.baseUrl` / `mcf.ui.browserE2E` are not set), then builds both Docker images and smoke-tests the Spring Boot container (`/actuator/health`, `/api/v2/health`, `/ui/index.html`, `/api/v2/openapi`). See [Docker Images](Docker-Images#cicd-workflows).
+
 ---
 
 ## Related Pages
 
+- [Docker Images](Docker-Images)
 - [REST API v2 & GitOps](REST-API-v2-and-GitOps)
 - [How to Build and Deploy](How-to-Build-and-Deploy)
 - [End-User Guide](End-User-Guide)
