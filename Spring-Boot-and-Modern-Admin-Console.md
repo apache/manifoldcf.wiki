@@ -197,7 +197,7 @@ Optional credentials overrides: `-Dmcf.ui.username=admin -Dmcf.ui.password=admin
 
 ### Continuous Integration
 
-`.github/workflows/ci.yml` runs `ant test-spring-boot-app` on every pull request to `trunk` (live-server and browser E2E suites are skipped because `mcf.ui.baseUrl` / `mcf.ui.browserE2E` are not set), then builds both Docker images and smoke-tests the Spring Boot container (`/actuator/health`, `/api/v2/health`, `/ui/index.html`, `/api/v2/openapi`). See [Docker Images](Docker-Images#cicd-workflows).
+`.github/workflows/ci.yml` runs `ant test-spring-boot-app` on tag pushes, releases, and manual `workflow_dispatch` runs (live-server and browser E2E suites are skipped because `mcf.ui.baseUrl` / `mcf.ui.browserE2E` are not set), then builds both Docker images and smoke-tests the Spring Boot container (`/actuator/health`, `/api/v2/health`, `/ui/index.html`, `/api/v2/openapi`). See [Docker Images](Docker-Images#cicd-workflows).
 
 ---
 

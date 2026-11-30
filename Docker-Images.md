@@ -149,7 +149,7 @@ docker build -f Dockerfile.spring-boot --build-arg MCF_VERSION=2.32-SNAPSHOT -t 
 
 ```mermaid
 flowchart LR
-    PR["Pull request / tag"] --> CI["ci.yml"]
+    Tag["Tag / release / manual dispatch"] --> CI["ci.yml"]
     CI --> AntBuild["ant build test"]
     AntBuild --> SBTests["ant test-spring-boot-app"]
     SBTests --> ClassicBuild["docker build Dockerfile"]
@@ -160,9 +160,9 @@ flowchart LR
     Variant -->|"all / spring-boot"| PushSB["Push :ver-spring-boot and :spring-boot"]
 ```
 
-### `ci.yml` — Pull Request & Tag Validation
+### `ci.yml` — Tag, Release & Manual Validation
 
-Runs on pull requests to `trunk`, on tag pushes, and on demand:
+Runs on tag pushes, published/prereleased releases, and manual `workflow_dispatch`:
 
 1. `ant make-core-deps make-deps build test`
 2. `ant test-spring-boot-app` — Spring Boot unit, controller, and REST API v2 integration tests (live-server / browser E2E suites are gated behind `-Dmcf.ui.baseUrl` / `-Dmcf.ui.browserE2E` and are skipped in CI).
