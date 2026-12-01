@@ -143,6 +143,33 @@ docker build -f Dockerfile.spring-boot --build-arg MCF_VERSION=2.32-SNAPSHOT -t 
 > [!IMPORTANT]
 > The root Dockerfiles and their `src/main/docker/` counterparts must be kept in sync: `Dockerfile` ↔ `src/main/docker/JDK-25/Dockerfile` and `Dockerfile.spring-boot` ↔ `src/main/docker/spring-boot/Dockerfile`. The release-candidate workflow builds from the root files, while the manual Docker publishing workflow sparse-checks-out the `src/main/docker/` copies.
 
+### End-to-End Validation of Locally Built Images
+
+After building either image locally, you can run the zero-dependency Python 3 end-to-end test suite ([`src/test/e2e/e2e_test.py`](https://github.com/apache/manifoldcf/blob/trunk/src/test/e2e/e2e_test.py)) against the running container by bind-mounting a sample crawl directory:
+
+```bash
+mkdir -p /tmp/mcf-e2e-docs
+echo "sample document" > /tmp/mcf-e2e-docs/doc1.txt
+
+# 1. Validate the Spring Boot Docker image
+docker build -f Dockerfile.spring-boot -t manifoldcf:local-spring-boot .
+docker run -d --rm --name mcf-sb-e2e -p 8345:8345 \
+  -v /tmp/mcf-e2e-docs:/tmp/mcf-e2e-docs:ro \
+  manifoldcf:local-spring-boot
+python3 src/test/e2e/e2e_test.py --mode spring-boot --base-url http://localhost:8345 --crawl-dir /tmp/mcf-e2e-docs
+docker stop mcf-sb-e2e
+
+# 2. Validate the Classic Jetty Docker image
+docker build -f Dockerfile -t manifoldcf:local-classic .
+docker run -d --rm --name mcf-legacy-e2e -p 8345:8345 \
+  -v /tmp/mcf-e2e-docs:/tmp/mcf-e2e-docs:ro \
+  manifoldcf:local-classic
+python3 src/test/e2e/e2e_test.py --mode legacy --base-url http://localhost:8345 --crawl-dir /tmp/mcf-e2e-docs
+docker stop mcf-legacy-e2e
+```
+
+See [Spring Boot & Modern Admin Console](Spring-Boot-and-Modern-Admin-Console#black-box-distribution--docker-e2e-script-srcteste2ee2e_testpy) for the full list of assertions executed in each mode.
+
 ---
 
 ## CI/CD Workflows

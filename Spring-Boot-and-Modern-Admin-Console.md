@@ -195,6 +195,30 @@ mvn -pl framework/spring-boot-app test \
 
 Optional credentials overrides: `-Dmcf.ui.username=admin -Dmcf.ui.password=admin`.
 
+### Black-Box Distribution & Docker E2E Script (`src/test/e2e/e2e_test.py`)
+
+For lightweight, zero-dependency black-box verification against any live local example (`dist/example` or `dist/example-spring-boot`) or Docker container (`Dockerfile` or `Dockerfile.spring-boot`), the repository includes a Python 3 standard-library script at [`src/test/e2e/e2e_test.py`](https://github.com/apache/manifoldcf/blob/trunk/src/test/e2e/e2e_test.py) (see [`src/test/e2e/README.md`](https://github.com/apache/manifoldcf/blob/trunk/src/test/e2e/README.md)):
+
+```bash
+mkdir -p /tmp/mcf-e2e-docs
+echo "Hello ManifoldCF E2E" > /tmp/mcf-e2e-docs/doc1.txt
+
+# Verify Spring Boot local example or Docker container
+python3 src/test/e2e/e2e_test.py \
+  --mode spring-boot \
+  --base-url http://localhost:8345 \
+  --crawl-dir /tmp/mcf-e2e-docs
+
+# Verify Legacy Jetty local example or Docker container
+python3 src/test/e2e/e2e_test.py \
+  --mode legacy \
+  --base-url http://localhost:8345 \
+  --crawl-dir /tmp/mcf-e2e-docs
+```
+
+- **`--mode spring-boot` (25 assertions):** waits for `/actuator/health` (`UP`), verifies `/api/v2/health`, Modern Admin Console UI (`/ui/`), OpenAPI 3.x (`/api/v2/openapi`), Swagger UI (`/mcf-api-service/swagger-ui`), HTTP Basic auth enforcement (`401` when unauthenticated, `/api/v2/auth/me`), connector registry checks, GitOps `/api/v2/config/export`, a full FileSystem → NullOutput crawl lifecycle to `status=done` + teardown via REST API v2, and parity checks for legacy Crawler-UI (`/login.jsp`), Authority Service (`/mcf-authority-service/UserACLs`), and REST API v1.
+- **`--mode legacy` (14 assertions):** waits for `/mcf-crawler-ui/login.jsp`, verifies Crawler-UI form login (`setupAdminProfile.jsp` → `index.jsp`), Authority Service, REST API v1 `/json/LOGIN` and connector registry checks, and a full FileSystem → NullOutput crawl lifecycle to `status=done` + teardown via REST API v1.
+
 ### Continuous Integration
 
 `.github/workflows/ci.yml` runs `ant test-spring-boot-app` on tag pushes, releases, and manual `workflow_dispatch` runs (live-server and browser E2E suites are skipped because `mcf.ui.baseUrl` / `mcf.ui.browserE2E` are not set), then builds both Docker images and smoke-tests the Spring Boot container (`/actuator/health`, `/api/v2/health`, `/ui/index.html`, `/api/v2/openapi`). See [Docker Images](Docker-Images#cicd-workflows).
