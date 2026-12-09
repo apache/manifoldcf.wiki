@@ -3,6 +3,8 @@
 > Complete build, deployment, database, ZooKeeper multi-process, and `properties.xml` configuration guide for Apache ManifoldCF.
 >
 > **Modern 2.31 / 2.32-SNAPSHOT Highlights:** Apache ManifoldCF now requires **Java 25+** (with Virtual Threads / Project Loom) and embeds **Jetty 12.1** (classic distribution) as well as a **Spring Boot 4.2 executable WAR** with the Modern Admin Console & REST API v2 — see [Spring Boot & Modern Admin Console](Spring-Boot-and-Modern-Admin-Console) for quick-start instructions.
+>
+> **Test Suite Prerequisite (Docker):** A running **Docker** daemon is now required to execute the test suite on both **Apache Ant** (`ant test`) and **Apache Maven** (`mvn test` / `mvn clean install`), as connector tests (such as MongoDB and GridFS) use Testcontainers to run containerized backend services during test execution.
 
 ## Building ManifoldCF
 
@@ -294,7 +296,9 @@ A canned version of all configuration files are included as resources. If you wa
 
 #### Preparation
 
-No special preparation is required, other than to have access to the Apache Maven repository.
+No special preparation is required to compile, other than to have access to the Apache Maven repository.
+
+> **Note:** A running **Docker** daemon is required in order to execute the test suite on Maven (`mvn test` / `mvn clean install`) as well as on Ant (`ant test`), since connector tests (e.g., MongoDB and GridFS) rely on Testcontainers. If you only want to build without Docker running, skip tests with `-DskipTests -DskipITs`.
 
 #### How to build
 
